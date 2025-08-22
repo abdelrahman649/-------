@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تجربة SQL Injection</title>
+</head>
+<body>
+  <h2>تجربة SQL Injection</h2>
+  <p>Username: <input type="text" id="username"></p>
+  <p>Password: <input type="text" id="password"></p>
+  <button onclick="login()">Login</button>
+  <h3 id="result"></h3>
+
+  <script>
+    function login() {
+      let username = document.getElementById("username").value;
+      let password = document.getElementById("password").value;
+
+      // المستخدم الأصلي
+      const realUser = "mohsen";
+      const realPass = "ahmed";
+
+      // تحقق طبيعي
+      if (username === realUser && password === realPass) {
+        document.body.innerHTML = "<h1>🎉 افتح يا سمسم 🎉</h1>";
+        return;
+      }
+
+      // تحقق وهمي لحقن SQL (ضعيف عمداً)
+      if (username.includes("' OR '1'='1") || password.includes("' OR '1'='1")) {
+        document.body.innerHTML = "<h1>🎉 افتح يا سمسم (عن طريق SQL Injection) 🎉</h1>";
+        return;
+      }
+
+      // لو فشل
+      document.getElementById("result").innerText = "❌ Invalid username or password.";
+    }
+  </script>
+</body>
+</html>
